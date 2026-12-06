@@ -16,6 +16,8 @@ jobs:
         run: make TAG=amd64-latest image-tiericpc
       - name: Build tier 1 Docker image
         run: make TAG=amd64-latest image-tier1
+      - name: Build tier vnoj Docker image
+        run: make TAG=amd64-latest image-tiervnoj
       - name: Build tier 2 Docker image
         run: make TAG=amd64-latest image-tier2
       - name: Build tier 3 Docker image
@@ -23,6 +25,8 @@ jobs:
 
       - name: Test tier icpc Docker image
         run: make TAG=amd64-latest test-tiericpc
+      - name: Test tier vnoj Docker image
+        run: make TAG=amd64-latest test-tiervnoj
       - name: Test tier 1 Docker image
         run: make TAG=amd64-latest test-tier1
       - name: Test tier 2 Docker image
@@ -35,12 +39,16 @@ jobs:
         run: |
           echo "$DOCKER_PASSWORD" | docker login --username "$DOCKER_USERNAME" --password-stdin
           docker push vnoj/runtimes-tiericpc:amd64-latest
+          docker push vnoj/runtimes-tiervnoj:amd64-latest
           docker push vnoj/runtimes-tier1:amd64-latest
           docker push vnoj/runtimes-tier2:amd64-latest
           docker push vnoj/runtimes-tier3:amd64-latest
           docker run -v "$(pwd)":/code mplatform/manifest-tool \
             --username="$DOCKER_USERNAME" --password="$DOCKER_PASSWORD" \
             push from-spec /code/tiericpc/manifest.yml
+          docker run -v "$(pwd)":/code mplatform/manifest-tool \
+            --username="$DOCKER_USERNAME" --password="$DOCKER_PASSWORD" \
+            push from-spec /code/tiervnoj/manifest.yml
           docker run -v "$(pwd)":/code mplatform/manifest-tool \
             --username="$DOCKER_USERNAME" --password="$DOCKER_PASSWORD" \
             push from-spec /code/tier1/manifest.yml
@@ -63,11 +71,15 @@ jobs:
 
       - name: Build tier 1 Docker image
         run: make TAG=aarch64-latest image-tier1
+      - name: Build tier vnoj Docker image
+        run: make TAG=aarch64-latest image-tiervnoj
       - name: Build tier 2 Docker image
         run: make TAG=aarch64-latest image-tier2
       - name: Build tier 3 Docker image
         run: make TAG=aarch64-latest image-tier3
 
+      - name: Test tier vnoj Docker image
+        run: make TAG=aarch64-latest test-tiervnoj
       - name: Test tier 1 Docker image
         run: make TAG=aarch64-latest test-tier1
       - name: Test tier 2 Docker image
@@ -79,9 +91,13 @@ jobs:
         if: (github.event_name == 'push' || github.event_name == 'schedule') && github.ref == 'refs/heads/master'
         run: |
           echo "$DOCKER_PASSWORD" | docker login --username "$DOCKER_USERNAME" --password-stdin
+          docker push vnoj/runtimes-tiervnoj:aarch64-latest
           docker push vnoj/runtimes-tier1:aarch64-latest
           docker push vnoj/runtimes-tier2:aarch64-latest
           docker push vnoj/runtimes-tier3:aarch64-latest
+          docker run -v "$(pwd)":/code mplatform/manifest-tool \
+            --username="$DOCKER_USERNAME" --password="$DOCKER_PASSWORD" \
+            push from-spec /code/tiervnoj/manifest.yml
           docker run -v "$(pwd)":/code mplatform/manifest-tool \
             --username="$DOCKER_USERNAME" --password="$DOCKER_PASSWORD" \
             push from-spec /code/tier1/manifest.yml

@@ -1,0 +1,12 @@
+image: vnoj/runtimes-tiervnoj:latest
+manifests:
+  -
+    image: vnoj/runtimes-tiervnoj:amd64-latest
+    platform:
+      architecture: amd64
+      os: linux
+  -
+    image: vnoj/runtimes-tiervnoj:aarch64-latest
+    platform:
+      architecture: arm64
+      os: linux
